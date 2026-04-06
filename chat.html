@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chatboot</title>
+  <meta name="description" content="Interactive AI chat interface with modern UI, chat history, and smart responses.">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Chats</h2>
+      <div class="chat-list">
+        <div class="chat-item active">New Chat</div>
+        <div class="chat-item">Project Help</div>
+      </div>
+    </aside>
+
+    <!--  Main Chat  -->
+    <main class="chat-container">
+
+      <!--  Header  -->
+      <header class="chat-header">
+        <h3>AI Assistant</h3>
+        <div class="header-actions">
+          <div class="theme-toggle" id="themeToggle">
+          <div class="toggle-circle"></div>
+        </div>
+
+        <button class="logout-btn" type="button" onclick="logout()">Logout</button>
+        </div>
+      </header>
+
+      <!--  Message  -->
+      <div class="chat-box" id="chatBox">
+        <div class="message ai">Hi, how can i help you?</div>
+        <div class="message user"> Tell me about JS</div>
+      </div>
+
+      <!--  Input  -->
+      <div class="chat-input">
+        <input type="text" id="messageInput" placeholder="Type a message..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/chat.js" defer></script>
+  <script src="js/theme.js"></script>
+  <script>
+    const user = localStorage.getItem("currentUser");
+    if (!user) {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+
+</html>
